@@ -21,7 +21,7 @@ It opens normally — the app is signed and notarized by Apple. If macOS does wa
 it, the download is damaged or incomplete: ask for a fresh copy rather than trying to work
 around the warning.
 
-**You need:** an Apple Silicon Mac (M1 or newer), macOS 12 or later, and about 5 GB of free
+**You need:** an Apple Silicon Mac (M1 or newer), macOS 26.2 or later, and about 5 GB of free
 space for the audio models.
 
 ## Activate
@@ -113,7 +113,10 @@ you will actually export. **R** auditions just the selected censor.
 Type a name in **Save as** if you want something other than the default, then export. You
 choose where it saves.
 
-Mark a song **reviewed** when you are happy with it. Once several are marked, **Export all
+Mark a song **reviewed** when you are happy with it. Exporting alone does not mark it
+reviewed, and changing a censor clears the mark so you can check the new result.
+An “Export ready” message means the file is rendered; complete the save dialog to save it.
+Once several are marked, **Export all
 reviewed** renders them and gives you one zip.
 
 ---

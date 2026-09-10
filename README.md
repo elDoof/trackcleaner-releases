@@ -32,7 +32,7 @@ you clean is slower than the rest while the models warm up.
 ## Requirements
 
 - An **Apple Silicon** Mac (M1 or newer). Intel Macs are not supported.
-- **macOS 12** Monterey or later.
+- **macOS 26.2** or later.
 - About **5 GB** free disk space for the audio models.
 
 ## Using it
