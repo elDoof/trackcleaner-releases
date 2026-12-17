@@ -5,9 +5,8 @@ listens to the words, finds the profanity, and ducks **only the vocal** over eac
 while the music keeps playing. That is a real radio edit — not a bleep, and not a hole in
 the track.
 
-It is an assisted tool, deliberately. It finds and cuts automatically, then hands you a
-waveform and a transcript so you confirm every censor by ear. Nothing gets exported that
-you have not looked at.
+Review the suggested censors on the waveform and transcript. Listen to the clean
+version before exporting, especially around quiet ad-libs or overlapping voices.
 
 ---
 
@@ -17,9 +16,8 @@ you have not looked at.
 2. Open it and drag **TrackCleaner** to your Applications folder.
 3. Launch it from Applications.
 
-It opens normally — the app is signed and notarized by Apple. If macOS does warn you about
-it, the download is damaged or incomplete: ask for a fresh copy rather than trying to work
-around the warning.
+The app and disk image are signed and notarized. If macOS warns you about
+the download, stop and check with your team lead.
 
 **You need:** an Apple Silicon Mac (M1 or newer), macOS 26.2 or later, and about 5 GB of free
 space for the audio models.
@@ -38,8 +36,8 @@ After activating, the first launch needs an internet connection and takes a few 
 TrackCleaner is downloading the models it uses to hear the vocals — a "Getting ready" screen
 shows real progress, including how much has downloaded. This happens once.
 
-After that it works offline. The **first song** you clean is also slower than the rest,
-because the models are warming up.
+Once your models are downloaded, you can process audio offline. Lyrics lookup,
+update checks and optional AI review use an internet connection.
 
 ---
 
@@ -47,17 +45,15 @@ because the models are warming up.
 
 ### 1. Add songs
 
-Drag audio files onto the drop zone, or click to pick them. You can queue up a stack — they
-process one at a time, and you can start reviewing the first while the rest finish.
+Drop songs on the upload area or click **Choose audio files**. You can add more files
+or use **×** to remove one before clicking **Add to queue**. Songs process one at a time.
+You can review the first song while the rest finish.
 
-Before you queue them, three choices sit next to the file list:
+Choose the settings for this batch before adding it to the queue.
 
-- **Language** — English or Spanish. Pick the language the song is actually sung in. This
-  matters more than any other setting: forcing the wrong language makes the app hear the
-  lyrics phonetically and miss words it would otherwise catch.
-- **Analysis** — how carefully to listen. The largest setting has the best recall and is the
-  slowest. Use it unless you are in a hurry.
-- **Detection** — which word list to use.
+- **Sensitivity** controls the word list. Choose **Radio safe** for broader coverage.
+- **Analysis** sets the balance between speed and accuracy. Start with **Accurate**.
+- **Language** should match the vocals. Spanish also enables the Spanish word list.
 
 Accepted formats and the file-size limit are shown on the drop zone itself.
 
@@ -94,19 +90,24 @@ or Alt) and drag across the part you want muted — useful for an ad-lib the tra
 missed. Drawing switches itself off after one region, so the waveform goes straight back to
 scrubbing.
 
-**"Worth a listen".** Under the summary is a checklist of places the app is not confident
-about: words that sound close to profanity, spots where a pass heard something unclear, and
-stretches where no pass heard any words at all. Each chip plays that moment and ticks itself
-off once you have checked it. These are **not** censored automatically — they are there so
-you can decide.
+**Worth a listen.** Click **Next spot** or press **L** to hear the next unchecked
+spot. The list includes possible missed words, censors where different listens
+disagreed, and stretches with unclear or missing words. Choose **Original** to
+hear what was sung and **Clean** to check the result.
+
+Tick the box beside a spot when you finish checking it. **C** checks or unchecks
+the last spot you played. Leave a spot unchecked to come back to it. Playing a spot
+never checks it off. Checking a box leaves the audio and the song’s reviewed status
+unchanged. For published lyrics without timestamps, listen through the song.
 
 If a song comes back saying **no words were transcribed**, treat that as a failure, not as a
 clean song. Add it again, and if it happens twice, say so — something is wrong.
 
 ### 3. Listen to the result
 
-Press **P** to hear the clean version instead of the original, so you are auditioning what
-you will actually export. **R** auditions just the selected censor.
+Playback starts in **Clean** mode. Press **P** to switch between the original and
+the clean version. Use the arrows beside **Lyrics** to step through censors.
+Press **R** to replay the selected censor with a little audio on either side.
 
 ### 4. Export
 
@@ -128,7 +129,9 @@ Press **?** in the app for this list at any time.
 | Key | Action |
 |---|---|
 | `Space` | play / pause |
-| `J` / `K` | jump to the previous / next censor |
+| `J` / `K` | jump to the next / previous censor |
+| `L` | play the next unchecked spot |
+| `C` | check or uncheck the last spot you played |
 | `E` | turn the selected censor off or on |
 | `R` | audition the selected censor |
 | `[` / `]` | nudge the selected censor's edges |
@@ -143,13 +146,19 @@ Press **?** in the app for this list at any time.
 
 ## Settings
 
-The **⚙** button, top right.
+Open **⚙ Settings** in the top right. Changes apply to songs you process afterward.
 
-- **Your own words** — add slang the built-in lists miss. These apply to songs you process
-  *after* saving; songs already finished are not re-scanned.
-- **Spanish detection** — choose which kinds of terms are censored automatically. Turning a
-  category off never hides anything: those terms still appear in "worth a listen", they just
-  stop being cut for you.
+- **Custom censor words** lets you add slang that the built-in lists miss.
+- **Never censor these words** exempts words your station allows.
+- **Spanish detection** lets you choose which categories to censor automatically.
+  Other categories can still appear under “worth a listen.”
+- **Extra listen** uses a second speech model to catch words the main listen misses.
+  It is off by default. The first time you use it, allow about 6 GB for the additional
+  download. Confirm censors marked **◆ extra** by ear.
+- **AI review** is optional. To enable it, enter your own Anthropic API key in Settings,
+  save it and turn on AI review. TrackCleaner stores the key in your Mac’s Keychain.
+  Anthropic bills your account for usage. Suggestions go into “worth a listen.”
+  You decide whether to apply a censor.
 
 ---
 
@@ -163,6 +172,6 @@ The **⚙** button, top right.
   not fight each other for memory. A stack of songs takes as long as the sum of its parts.
 - **If a censor sounds like only drums and bass**, aggressive is switched on for it — turn it
   off in the panel on the right.
-- **Everything happens on your Mac.** Songs are not uploaded anywhere. The only network
-  traffic is the one-time model download and an optional lyrics lookup, used purely as a hint
-  to help it hear the words.
+- **Audio stays on your Mac.** If you enable AI review, TrackCleaner sends Anthropic
+  the song filename, language, timed transcript, censor marks, available lyrics and
+  up to 200 entries from your never-censor list. You can turn AI review off in Settings.

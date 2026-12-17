@@ -21,13 +21,12 @@ to individual users — **ask whoever sent you the link** if you have not been s
 2. Open it and drag **TrackCleaner** to your Applications folder.
 3. Launch it and paste in your activation key.
 
-It opens like any other Mac app: the build is signed and notarized by Apple. If macOS
-warns you about it, the download is incomplete — get a fresh copy rather than working
-around the warning.
+The app and disk image are signed and notarized. If macOS warns you about
+the download, stop and check with your team lead.
 
-The first launch needs an internet connection and a few minutes while it downloads the
-audio models it uses, with progress shown. After that it works offline, and the first song
-you clean is slower than the rest while the models warm up.
+The first launch needs an internet connection and a few minutes to download
+the audio models. Afterward you can process audio offline. Lyrics lookup,
+update checks and optional AI review use an internet connection.
 
 ## Requirements
 
@@ -43,7 +42,8 @@ transcript, keyboard shortcuts, and exporting.
 ## About this repository
 
 This repo holds **published builds and the download page only**. TrackCleaner's source is
-private. Songs you process never leave your Mac; all processing is local.
+private. Audio stays on your Mac. If you enable AI review, TrackCleaner sends text to
+Anthropic using your own API key. See the [user guide](USER-GUIDE.md) for details.
 
 ---
 
